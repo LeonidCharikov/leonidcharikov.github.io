@@ -9,6 +9,7 @@ import {
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {useEffect, useRef, useState, type RefObject} from 'react';
 import {CuePadLogo} from '../components/CuePadLogo';
+import {LanguageSwitcher} from '../components/LanguageSwitcher';
 import {MediaFrame} from '../components/MediaFrame';
 import {INDUSTRIAL_EASE} from '../components/OmniDeskMotion';
 import {
@@ -510,7 +511,7 @@ export function CuePadPage({onNavigate}: CuePadPageProps) {
           {/* Center: 3 clean monospace links */}
           <nav
             aria-label="CuePad sections"
-            className="hidden md:flex items-center gap-7 font-mono text-[11px] tracking-wider"
+            className="hidden md:flex items-center gap-5 lg:gap-7 font-mono text-[11px] tracking-wider"
           >
             <a
               href="#features"
@@ -547,16 +548,18 @@ export function CuePadPage({onNavigate}: CuePadPageProps) {
             </a>
           </nav>
 
-          {/* Right: Flat Studio Blue Download button */}
-          <div className="flex items-center shrink-0">
+          {/* Right: Language switcher + Flat Studio Blue Download button */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+            <LanguageSwitcher tone="blue" />
             <a
               href={EXTERNAL_LINKS.cuepadReleases}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[36px] text-xs font-semibold text-[#F8FAFC] bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+              aria-label={t.cuepadPage.downloadShortCta}
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[36px] text-xs font-semibold text-[#F8FAFC] bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{t.cuepadPage.downloadShortCta}</span>
+              <span className="hidden sm:inline">{t.cuepadPage.downloadShortCta}</span>
             </a>
           </div>
         </div>

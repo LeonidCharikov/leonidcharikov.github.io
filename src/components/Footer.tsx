@@ -65,7 +65,6 @@ export function Footer({currentRoute, onNavigate}: FooterProps) {
             >
               {t.cuepadPage.footer.omnideskLabel}
             </a>
-            <LanguageSwitcher tone="blue" />
           </nav>
         </div>
       </footer>
