@@ -2,7 +2,7 @@ import {SUPPORTED_LOCALES, useI18n} from '../i18n/context';
 
 interface LanguageSwitcherProps {
   className?: string;
-  tone?: 'neutral' | 'indigo' | 'teal';
+  tone?: 'neutral' | 'indigo' | 'teal' | 'blue';
 }
 
 export function LanguageSwitcher({className = '', tone = 'neutral'}: LanguageSwitcherProps) {
@@ -11,19 +11,28 @@ export function LanguageSwitcher({className = '', tone = 'neutral'}: LanguageSwi
   const activeText =
     tone === 'indigo'
       ? 'text-[#F8FAFC] font-semibold'
-      : tone === 'teal'
-        ? 'text-teal-300 border-b border-teal-400'
-        : 'text-zinc-100 border-b border-zinc-200';
+      : tone === 'blue'
+        ? 'text-[#F8FAFC] font-semibold'
+        : tone === 'teal'
+          ? 'text-teal-300 border-b border-teal-400'
+          : 'text-zinc-100 border-b border-zinc-200';
 
   const inactiveText =
     tone === 'indigo'
       ? 'text-[#8B95B0] hover:text-[#F8FAFC]'
-      : 'text-zinc-500 border-b border-transparent hover:text-zinc-100';
+      : tone === 'blue'
+        ? 'text-[#8A94A6] hover:text-[#F8FAFC]'
+        : 'text-zinc-500 border-b border-transparent hover:text-zinc-100';
 
-  const dividerColor = tone === 'indigo' ? 'text-white/15' : 'text-zinc-700';
+  const dividerColor =
+    tone === 'indigo' || tone === 'blue' ? 'text-white/15' : 'text-zinc-700';
 
   const focusRing =
-    tone === 'indigo' ? 'focus-visible:outline-[#5B4EFF]' : 'focus-visible:outline-zinc-400';
+    tone === 'indigo'
+      ? 'focus-visible:outline-[#5B4EFF]'
+      : tone === 'blue'
+        ? 'focus-visible:outline-[#3B82F6]'
+        : 'focus-visible:outline-zinc-400';
 
   return (
     <div

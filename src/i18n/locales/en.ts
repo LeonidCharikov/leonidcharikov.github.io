@@ -12,6 +12,11 @@ export const en: TranslationDictionary = {
       'Discover OmniDesk: an offline-first desktop and web workstation with 140 local tools, 12 themes, Multi-Format Converter Hub, and Desktop MCP Bridge in Tauri v2 & React 19.',
     omnideskKeywords:
       'OmniDesk, offline workstation, local-first tools, 140 tools, 11 categories, MCP bridge, Model Context Protocol, Tauri v2, React 19, TypeScript 5, PWA workstation, PDF studio, CSV editor, resume builder, SVG optimizer, audio trimmer, hash suite, AES-256 encryption, periodic table, calculus workbench, linear programming, ODE solver, Black-Scholes options, port process manager, network diagnostics, Wake-on-LAN, auto-clicker, keep-awake, developer utilities',
+    cuepadTitle: 'CuePad — Local-First Desktop Soundboard & Audio Trimmer',
+    cuepadDescription:
+      'Instant soundboard. Studio precision. Trigger audio clips in-game or on stream with global OS hotkeys, MIDI/Stream Deck support, and a built-in -14 LUFS waveform trimmer.',
+    cuepadKeywords:
+      'CuePad, desktop soundboard, local-first soundboard, zero latency, global hotkeys, Auto-PTT, MIDI soundboard, Stream Deck, -14 LUFS, waveform trimmer, Tauri v2',
     rateEverythingTitle: 'RateEverything — Web & SQL Sandbox | Leonid Charikov',
     rateEverythingDescription:
       'Explore RateEverything, an experimental full-stack web sandbox by Leonid Charikov built with HTML, CSS, TypeScript, and SQL persistence.',
@@ -23,6 +28,7 @@ export const en: TranslationDictionary = {
     about: 'About',
     projects: 'Projects',
     omnidesk: 'OmniDesk',
+    cuepad: 'CuePad',
     rateEverything: 'RateEverything',
     contact: 'Contact',
     menuOpenLabel: 'Open navigation menu',
@@ -51,6 +57,12 @@ export const en: TranslationDictionary = {
       omnideskSummary:
         'An offline-first desktop and web workstation uniting 99+ modular tools across 11 categories, 12 themes, a 6-category offline converter hub, 5 native Desktop OS utilities, and a 24-tool Desktop MCP Bridge.',
       omnideskImageAlt: 'OmniDesk All Tools workspace demo video showing categorized local utilities',
+      cuepadMeta: 'Desktop Soundboard · Tauri v2 · Web Audio · MIDI / Stream Deck · -14 LUFS',
+      cuepadTitle: 'CuePad',
+      cuepadSummary:
+        'A local-first desktop soundboard and audio trimmer built for zero-latency playback in-game or on stream—featuring global OS hotkeys, Auto-PTT, MIDI/Stream Deck learning, and -14 LUFS loudness leveling.',
+      cuepadImageAlt: 'CuePad Studio Dark pad grid screenshot with waveforms, hotkeys, and Master Deck',
+      downloadDesktop: 'Download Desktop',
       rateEverythingMeta: 'Fun Project · HTML · CSS · TypeScript · SQL',
       rateEverythingTitle: 'RateEverything',
       rateEverythingSummary:
@@ -752,11 +764,151 @@ export const en: TranslationDictionary = {
     nextProjectTitle: 'OmniDesk — Local-First Workstation',
     nextProjectCta: 'Open OmniDesk',
   },
+  cuepadPage: {
+    appName: 'CuePad',
+    backToPortfolio: '← Portfolio',
+    navLinks: {
+      features: '01 FEATURES',
+      editor: '02 EDITOR',
+      demo: '03 DEMO',
+    },
+    downloadShortCta: 'Download',
+    statusLine: 'LOCAL-FIRST SOUNDBOARD · ZERO LATENCY',
+    headline: 'Instant soundboard. Studio precision.',
+    description:
+      'Trigger audio clips in-game or on stream with global OS hotkeys, MIDI/Stream Deck support, and a built-in -14 LUFS waveform trimmer.',
+    downloadDesktopCta: 'Download Desktop',
+    githubCta: 'GitHub',
+    osMeta: 'Windows · macOS · Linux',
+    widget: {
+      headerLabel: 'LIVE DECK · 2×2 MATRIX',
+      triggerHint: 'Keys 1–4 or click',
+      playingLabel: 'PLAYING',
+      readyLabel: 'READY',
+      stopAllLabel: 'Stop All',
+      masterBusLabel: 'MASTER BUS',
+      localClockLabel: 'LOCAL',
+      signalLabel: 'SIGNAL',
+      pads: {
+        cleanPing: {
+          title: 'Clean Ping',
+          category: 'Stream Alerts',
+        },
+        subBass: {
+          title: 'Sub Bass',
+          category: 'Gaming',
+        },
+        victoryFanfare: {
+          title: 'Victory Fanfare',
+          category: 'Gaming',
+        },
+        rimshotSting: {
+          title: 'Rimshot Sting',
+          category: 'Reactions',
+        },
+      },
+    },
+    capabilities: {
+      featuresIndex: '01 FEATURES',
+      editorIndex: '02 EDITOR',
+      demoIndex: '03 DEMO',
+      overlapIndex: '03 ROUTING',
+      hotkeysTitle: 'Global OS Hotkeys, MIDI & Stream Deck',
+      hotkeysBody:
+        'Trigger sounds without alt-tabbing using keyboard shortcuts or learned MIDI/Stream Deck pads, with One-Shot, Hold, and Toggle trigger modes.',
+      trimmerTitle: 'Built-in Waveform Trimmer & -14 LUFS Auto-Leveling',
+      trimmerBody:
+        'Visually trim clips, apply fade-in/fade-out curves, adjust speed/pitch, bake WAV exports, and auto-normalize loudness to -14 LUFS so clips never clip or overpower voice chat.',
+      overlapTitle: 'Overlap Control, Voice Clips & Packs',
+      overlapBody:
+        'Switch instantly between Overlap and Single Voice modes, hit Esc to mute everything, record quick voice clips, organize with categories/#tags, and import/export portable sound packs.',
+      rack01: {
+        moduleTag: 'RACK 01 · TRIGGER MATRIX',
+        modeOneShot: 'One-Shot',
+        modeHold: 'Hold',
+        modeToggle: 'Toggle',
+        oneShotNote: 'Fires full clip once per press',
+        holdNote: 'Plays while depressed, fades on release',
+        toggleNote: 'Latches playback ON / OFF per tap',
+        keyboardSource: 'GLOBAL OS',
+        midiSource: 'WEBMIDI / HID',
+        stateIdle: 'STANDBY',
+        stateTriggered: 'FIRED · ONE-SHOT',
+        stateHolding: 'GATE OPEN · HOLD',
+        stateLatched: 'LATCHED · ACTIVE',
+      },
+      rack02: {
+        moduleTag: 'RACK 02 · ITU-R BS.1770 LUFS',
+        autoLevelCta: 'Auto-Level to -14 LUFS',
+        resetClipCta: 'Restore Raw Clip',
+        clipBadge: 'CLIPPING',
+        safeBadge: 'NORMALIZED',
+        targetLineLabel: '-14 LUFS TARGET',
+      },
+      rack03: {
+        moduleTag: 'RACK 03 · VOICE BUS',
+        overlapMode: 'Overlap',
+        singleVoiceMode: 'Single Voice',
+        triggerCueCta: 'Trigger Cue',
+        killSignalCta: 'Kill Signal',
+        mutedLabel: 'MUTED',
+        activeVoicesUnit: 'CH ACTIVE',
+        lanes: ['CH 01 · Victory Fanfare', 'CH 02 · Clean Ping', 'CH 03 · Voice Clip'],
+      },
+    },
+    demo: {
+      heading: 'Built for dark studios and fullscreen sessions.',
+      lead: 'Captured directly from the desktop application across Studio Dark, the -14 LUFS trimmer, Auto-PTT hotkeys, and Paper Light list mode.',
+      monitorLabel: 'STUDIO MONITOR · 2880×1720',
+      fullscreenCta: 'Fullscreen',
+      expandLabel: 'Inspect screenshot fullscreen',
+      closeLabel: 'Close screenshot viewer',
+      prevLabel: 'Previous screenshot',
+      nextLabel: 'Next screenshot',
+      screenshots: [
+        {
+          id: 'darkGrid',
+          tabLabel: 'Pad Grid',
+          title: 'Studio Dark — Tactile Pad Grid',
+          caption:
+            'Waveforms, category sidebar, multi-tag filters, keyboard hotkey badges, and the Master Deck bar.',
+        },
+        {
+          id: 'trimmer',
+          tabLabel: 'Waveform Trimmer',
+          title: 'Sound Editor & -14 LUFS Trimmer',
+          caption:
+            'Drag Start/End trim handles, shape Fade-In/Fade-Out envelopes, auto-level to -14 LUFS, and bake WAV exports.',
+        },
+        {
+          id: 'hotkeysPtt',
+          tabLabel: 'Hotkeys & Auto-PTT',
+          title: 'In-Game Global Hotkeys & Auto-PTT',
+          caption:
+            'Configure automatic Push-to-Talk injection, release tail timing, virtual cable routing, and MIDI/Stream Deck bridges.',
+        },
+        {
+          id: 'lightList',
+          tabLabel: 'Compact List',
+          title: 'Paper Light — Compact List View',
+          caption:
+            'Switch between tactile Pad Grid and high-density List View across Studio Dark, OLED Black, and Paper Light themes.',
+        },
+      ],
+    },
+    footer: {
+      version: 'CuePad v0.1.0',
+      githubLabel: 'GitHub',
+      portfolioLabel: 'Portfolio',
+      omnideskLabel: 'OmniDesk',
+    },
+  },
   footer: {
     copyright: '© 2026 Leonid Charikov',
     basedIn: 'Prague, Czechia',
     homeLink: 'Portfolio',
     omnideskLink: 'OmniDesk',
+    cuepadLink: 'CuePad',
     rateEverythingLink: 'RateEverything',
     githubLink: 'GitHub',
     linkedinLink: 'LinkedIn',

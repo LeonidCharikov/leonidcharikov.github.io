@@ -12,6 +12,11 @@ export const cs: TranslationDictionary = {
       'Vyzkoušejte OmniDesk: offline-first desktopovou a webovou stanici se 140 nástroji, 12 motivy, převodníkem formátů a Desktop MCP Bridge v Tauri v2 a Reactu 19.',
     omnideskKeywords:
       'OmniDesk, offline pracovní stanice, lokální nástroje, 140 nástrojů, 11 kategorií, MCP bridge, Model Context Protocol, Tauri v2, React 19, TypeScript 5, PWA, PDF studio, CSV editor, životopis, SVG optimalizátor, hash, AES-256, periodická tabulka, kalkulus, lineární programování, ODE, opce Black-Scholes, správce portů a procesů, síťová diagnostika, Wake-on-LAN, auto-clicker, vývojářské utility',
+    cuepadTitle: 'CuePad — Lokální desktopový soundboard a editor zvuku',
+    cuepadDescription:
+      'Okamžitý soundboard. Studiová přesnost. Spouštějte klipy ve hrách i na streamu globálními zkratkami, přes MIDI/Stream Deck a upravujte je v -14 LUFS editoru.',
+    cuepadKeywords:
+      'CuePad, desktopový soundboard, lokální soundboard, globální klávesové zkratky, Auto-PTT, MIDI, Stream Deck, -14 LUFS, ořez zvuku, Tauri v2',
     rateEverythingTitle: 'RateEverything — Web & SQL experiment | Leonid Charikov',
     rateEverythingDescription:
       'Prohlédněte si RateEverything, experimentální webový projekt Leonida Charikova propojující sémantické HTML, CSS, TypeScript a databázi SQL.',
@@ -23,6 +28,7 @@ export const cs: TranslationDictionary = {
     about: 'O mně',
     projects: 'Projekty',
     omnidesk: 'OmniDesk',
+    cuepad: 'CuePad',
     rateEverything: 'RateEverything',
     contact: 'Kontakt',
     menuOpenLabel: 'Otevřít navigační menu',
@@ -51,6 +57,12 @@ export const cs: TranslationDictionary = {
       omnideskSummary:
         'Offline-first desktopová a webová pracovní stanice s 99+ modulárními nástroji v 11 kategoriích, 12 motivy, offline převodníkem 6 kategorií formátů, 5 nativními nástroji OS a 24nástrojovým Desktop MCP Bridge.',
       omnideskImageAlt: 'Video ukázka hlavního menu aplikace OmniDesk s kategorizovanými nástroji',
+      cuepadMeta: 'Desktop Soundboard · Tauri v2 · Web Audio · MIDI / Stream Deck · -14 LUFS',
+      cuepadTitle: 'CuePad',
+      cuepadSummary:
+        'Lokální desktopový soundboard a editor zvuku s nulovou latencí pro hry i streamy — globální zkratky OS, Auto-PTT, MIDI/Stream Deck a normalizace na -14 LUFS.',
+      cuepadImageAlt: 'Snímek aplikace CuePad ve Studio Dark motivu s křivkami, zkratkami a Master Deckem',
+      downloadDesktop: 'Stáhnout Desktop',
       rateEverythingMeta: 'Zábavný projekt · HTML · CSS · TypeScript · SQL',
       rateEverythingTitle: 'RateEverything',
       rateEverythingSummary:
@@ -752,11 +764,151 @@ export const cs: TranslationDictionary = {
     nextProjectTitle: 'OmniDesk — Lokální pracovní stanice',
     nextProjectCta: 'Přejít na OmniDesk',
   },
+  cuepadPage: {
+    appName: 'CuePad',
+    backToPortfolio: '← Portfolio',
+    navLinks: {
+      features: '01 FUNKCE',
+      editor: '02 EDITOR',
+      demo: '03 DEMO',
+    },
+    downloadShortCta: 'Stáhnout',
+    statusLine: 'LOKÁLNÍ SOUNDBOARD · NULOVÁ LATENCE',
+    headline: 'Okamžitý soundboard. Studiová přesnost.',
+    description:
+      'Spouštějte zvukové klipy ve hře nebo na streamu globálními zkratkami OS, přes MIDI/Stream Deck a upravujte je vestavěným -14 LUFS editorem.',
+    downloadDesktopCta: 'Stáhnout Desktop',
+    githubCta: 'GitHub',
+    osMeta: 'Windows · macOS · Linux',
+    widget: {
+      headerLabel: 'ŽIVÁ DEKA · MATICE 2×2',
+      triggerHint: 'Klávesy 1–4 nebo klik',
+      playingLabel: 'HRAJE',
+      readyLabel: 'PŘIPRAVENO',
+      stopAllLabel: 'Zastavit vše',
+      masterBusLabel: 'MASTER BUS',
+      localClockLabel: 'LOKÁLNĚ',
+      signalLabel: 'SIGNAL',
+      pads: {
+        cleanPing: {
+          title: 'Clean Ping',
+          category: 'Stream Alerts',
+        },
+        subBass: {
+          title: 'Sub Bass',
+          category: 'Gaming',
+        },
+        victoryFanfare: {
+          title: 'Victory Fanfare',
+          category: 'Gaming',
+        },
+        rimshotSting: {
+          title: 'Rimshot Sting',
+          category: 'Reactions',
+        },
+      },
+    },
+    capabilities: {
+      featuresIndex: '01 FUNKCE',
+      editorIndex: '02 EDITOR',
+      demoIndex: '03 DEMO',
+      overlapIndex: '03 SMĚROVÁNÍ',
+      hotkeysTitle: 'Globální zkratky OS, MIDI a Stream Deck',
+      hotkeysBody:
+        'Spouštějte zvuky bez přepínání okna pomocí klávesových zkratek nebo naučených MIDI/Stream Deck padů v režimech One-Shot, Hold a Toggle.',
+      trimmerTitle: 'Vestavěný ořez křivky a auto-normalizace -14 LUFS',
+      trimmerBody:
+        'Vizuálně ořezávejte klipy, nastavte křivky Fade-In/Fade-Out, rychlost/výšku tónu, pečte WAV exporty a srovnejte hlasitost na -14 LUFS bez přebuzení.',
+      overlapTitle: 'Řízení překryvu, hlasové klipy a balíčky',
+      overlapBody:
+        'Okamžitě přepínejte mezi režimy Overlap a Single Voice, stiskem Esc vše ztište, nahrávejte rychlé hlasovky, tříděte podle kategorií/#tagů a sdílejte přenosné balíčky.',
+      rack01: {
+        moduleTag: 'RACK 01 · MATICE SPOUŠTĚNÍ',
+        modeOneShot: 'One-Shot',
+        modeHold: 'Hold',
+        modeToggle: 'Toggle',
+        oneShotNote: 'Přehraje celý klip jedním stiskem',
+        holdNote: 'Hraje po dobu držení, po uvolnění dozní',
+        toggleNote: 'Přepíná přehrávání ZAP / VYP každým stiskem',
+        keyboardSource: 'GLOBÁLNÍ OS',
+        midiSource: 'WEBMIDI / HID',
+        stateIdle: 'PŘIPRAVENO',
+        stateTriggered: 'SPUŠTĚNO · ONE-SHOT',
+        stateHolding: 'DRŽENO · HOLD',
+        stateLatched: 'ZAMČENO · TOGGLE',
+      },
+      rack02: {
+        moduleTag: 'RACK 02 · ITU-R BS.1770 LUFS',
+        autoLevelCta: 'Auto-Level na -14 LUFS',
+        resetClipCta: 'Obnovit přebuzený klip',
+        clipBadge: 'PŘEBUZENÍ',
+        safeBadge: 'NORMALIZOVÁNO',
+        targetLineLabel: 'CÍL -14 LUFS',
+      },
+      rack03: {
+        moduleTag: 'RACK 03 · HLASOVÁ SBĚRNICE',
+        overlapMode: 'Overlap',
+        singleVoiceMode: 'Single Voice',
+        triggerCueCta: 'Spustit stopu',
+        killSignalCta: 'Utnout signál',
+        mutedLabel: 'ZTLUMENO',
+        activeVoicesUnit: 'AKTIVNÍ STOPY',
+        lanes: ['CH 01 · Victory Fanfare', 'CH 02 · Clean Ping', 'CH 03 · Voice Clip'],
+      },
+    },
+    demo: {
+      heading: 'Navrženo pro tmavá studia a hraní přes celou obrazovku.',
+      lead: 'Snímky přímo z desktopové aplikace: Studio Dark mřížka, -14 LUFS editor, Auto-PTT nastavení a kompaktní Paper Light seznam.',
+      monitorLabel: 'STUDIO MONITOR · 2880×1720',
+      fullscreenCta: 'Celá obrazovka',
+      expandLabel: 'Zvětšit snímek obrazovky',
+      closeLabel: 'Zavřít prohlížeč snímků',
+      prevLabel: 'Předchozí snímek',
+      nextLabel: 'Další snímek',
+      screenshots: [
+        {
+          id: 'darkGrid',
+          tabLabel: 'Mřížka padů',
+          title: 'Studio Dark — Mřížka padů',
+          caption:
+            'Křivky, postranní panel kategorií, filtrování podle více tagů, odznaky klávesových zkratek a Master Deck.',
+        },
+        {
+          id: 'trimmer',
+          tabLabel: 'Editor křivky',
+          title: 'Editor zvuku a -14 LUFS ořez',
+          caption:
+            'Přetahujte značky Start/End, tvarujte Fade-In/Fade-Out, srovnejte hlasitost na -14 LUFS a exportujte WAV.',
+        },
+        {
+          id: 'hotkeysPtt',
+          tabLabel: 'Zkratky & Auto-PTT',
+          title: 'Globální zkratky a Auto-PTT ve hře',
+          caption:
+            'Automatické držení Push-to-Talk klávesy, časování doznění, směrování virtuálního kabelu a MIDI/Stream Deck.',
+        },
+        {
+          id: 'lightList',
+          tabLabel: 'Kompaktní seznam',
+          title: 'Paper Light — Kompaktní seznam',
+          caption:
+            'Přepínejte mezi mřížkou padů a kompaktním seznamem ve 3 motivech: Studio Dark, OLED Black a Paper Light.',
+        },
+      ],
+    },
+    footer: {
+      version: 'CuePad v0.1.0',
+      githubLabel: 'GitHub',
+      portfolioLabel: 'Portfolio',
+      omnideskLabel: 'OmniDesk',
+    },
+  },
   footer: {
     copyright: '© 2026 Leonid Charikov',
     basedIn: 'Praha, Česko',
     homeLink: 'Portfolio',
     omnideskLink: 'OmniDesk',
+    cuepadLink: 'CuePad',
     rateEverythingLink: 'RateEverything',
     githubLink: 'GitHub',
     linkedinLink: 'LinkedIn',

@@ -16,6 +16,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           omnidesk: path.resolve(__dirname, 'omnidesk.html'),
+          cuepad: path.resolve(__dirname, 'cuepad.html'),
           rateEverything: path.resolve(__dirname, 'rate-everything.html'),
         },
       },

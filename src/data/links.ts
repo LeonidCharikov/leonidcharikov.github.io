@@ -11,6 +11,8 @@ export const EXTERNAL_LINKS = {
   githubProfile: 'https://github.com/LeonidCharikov',
   omnideskRepo: 'https://github.com/LeonidCharikov/OmniDesk',
   omnideskLive: 'https://leonidcharikov.github.io/OmniDesk/',
+  cuepadRepo: 'https://github.com/LeonidCharikov/CuePad',
+  cuepadReleases: 'https://github.com/LeonidCharikov/CuePad/releases/latest',
   rateEverythingRepo: 'https://github.com/LeonidCharikov/RateEverything',
   rateEverythingLive: 'https://rate-everything-omega.vercel.app/',
   linkedin: 'https://www.linkedin.com/in/leonid-charikov/',
@@ -50,6 +52,12 @@ export const MEDIA_ASSETS = {
     colorPicker: dashboardPosterImg,
     themes: dashboardPosterImg,
     config: configPosterImg,
+  },
+  cuepadScreens: {
+    darkGrid: '/assets/cuepad/cuepad-dark-grid.png',
+    trimmer: '/assets/cuepad/cuepad-trimmer.png',
+    hotkeysPtt: '/assets/cuepad/cuepad-hotkeys-ptt.png',
+    lightList: '/assets/cuepad/cuepad-light-list.png',
   },
   rateEverythingScreens: {
     main: '/assets/aistudio/rate-main-page_3d8dad1d.png',

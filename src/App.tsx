@@ -4,11 +4,13 @@
  */
 
 import {useCallback, useEffect, useState} from 'react';
+import {CUEPAD_FAVICON_DATA_URI} from './components/CuePadLogo';
 import {Footer} from './components/Footer';
 import {Navbar} from './components/Navbar';
 import {OMNIDESK_FAVICON_DATA_URI} from './components/OmniDeskLogo';
 import {I18nProvider, useI18n} from './i18n/context';
 import type {PageRoute} from './i18n/types';
+import {CuePadPage} from './pages/CuePadPage';
 import {HomePage} from './pages/HomePage';
 import {OmniDeskPage} from './pages/OmniDeskPage';
 import {RateEverythingPage} from './pages/RateEverythingPage';
@@ -18,12 +20,18 @@ function resolveRouteFromLocation(): PageRoute {
   if (pathname.endsWith('/omnidesk.html') || pathname.endsWith('/omnidesk')) {
     return 'omnidesk';
   }
+  if (pathname.endsWith('/cuepad.html') || pathname.endsWith('/cuepad')) {
+    return 'cuepad';
+  }
   if (pathname.endsWith('/rate-everything.html') || pathname.endsWith('/rate-everything')) {
     return 'rate-everything';
   }
   const pageAttr = document.body.dataset.page;
   if (pageAttr === 'omnidesk') {
     return 'omnidesk';
+  }
+  if (pageAttr === 'cuepad') {
+    return 'cuepad';
   }
   if (pageAttr === 'rate-everything') {
     return 'rate-everything';
@@ -35,9 +43,11 @@ function routeToPath(route: PageRoute, hash?: string): string {
   const base =
     route === 'omnidesk'
       ? '/omnidesk.html'
-      : route === 'rate-everything'
-        ? '/rate-everything.html'
-        : '/index.html';
+      : route === 'cuepad'
+        ? '/cuepad.html'
+        : route === 'rate-everything'
+          ? '/rate-everything.html'
+          : '/index.html';
   return hash ? `${base}#${hash}` : base;
 }
 
@@ -96,27 +106,37 @@ function PortfolioShell() {
             description: t.meta.omnideskDescription,
             keywords: t.meta.omnideskKeywords,
           }
-        : route === 'rate-everything'
+        : route === 'cuepad'
           ? {
-              title: t.meta.rateEverythingTitle,
-              description: t.meta.rateEverythingDescription,
-              keywords: t.meta.rateEverythingKeywords,
+              title: t.meta.cuepadTitle,
+              description: t.meta.cuepadDescription,
+              keywords: t.meta.cuepadKeywords,
             }
-          : {
-              title: t.meta.homeTitle,
-              description: t.meta.homeDescription,
-              keywords: t.meta.homeKeywords,
-            };
+          : route === 'rate-everything'
+            ? {
+                title: t.meta.rateEverythingTitle,
+                description: t.meta.rateEverythingDescription,
+                keywords: t.meta.rateEverythingKeywords,
+              }
+            : {
+                title: t.meta.homeTitle,
+                description: t.meta.homeDescription,
+                keywords: t.meta.homeKeywords,
+              };
 
     const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
 
     const routeBg =
-      route === 'omnidesk' ? '#0A0D16' : route === 'rate-everything' ? '#0B0D10' : '#09090B';
+      route === 'omnidesk'
+        ? '#0A0D16'
+        : route === 'cuepad' || route === 'rate-everything'
+          ? '#0B0D10'
+          : '#09090B';
 
     document.title = seo.title;
     document.documentElement.style.backgroundColor = routeBg;
     document.body.style.backgroundColor = routeBg;
-    setFavicon(OMNIDESK_FAVICON_DATA_URI);
+    setFavicon(route === 'cuepad' ? CUEPAD_FAVICON_DATA_URI : OMNIDESK_FAVICON_DATA_URI);
     setMetaTag('meta[name="theme-color"]', 'name', 'theme-color', routeBg);
     setMetaTag('meta[name="description"]', 'name', 'description', seo.description);
     setMetaTag('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
@@ -134,6 +154,9 @@ function PortfolioShell() {
     t.meta.omnideskTitle,
     t.meta.omnideskDescription,
     t.meta.omnideskKeywords,
+    t.meta.cuepadTitle,
+    t.meta.cuepadDescription,
+    t.meta.cuepadKeywords,
     t.meta.rateEverythingTitle,
     t.meta.rateEverythingDescription,
     t.meta.rateEverythingKeywords,
@@ -161,14 +184,17 @@ function PortfolioShell() {
       className={`min-h-screen flex flex-col ${
         route === 'omnidesk'
           ? 'bg-[#0A0D16] text-[#F8FAFC]'
-          : route === 'rate-everything'
-            ? 'bg-[#0B0D10] text-zinc-100'
-            : 'bg-[#09090B] text-zinc-100'
+          : route === 'cuepad'
+            ? 'bg-[#0B0D10] text-[#F8FAFC]'
+            : route === 'rate-everything'
+              ? 'bg-[#0B0D10] text-zinc-100'
+              : 'bg-[#09090B] text-zinc-100'
       }`}
     >
       {route === 'home' && <Navbar currentRoute={route} onNavigate={handleNavigate} />}
       <div className="flex-1">
         {route === 'omnidesk' && <OmniDeskPage />}
+        {route === 'cuepad' && <CuePadPage onNavigate={handleNavigate} />}
         {route === 'rate-everything' && <RateEverythingPage onNavigate={handleNavigate} />}
         {route === 'home' && <HomePage onNavigate={handleNavigate} />}
       </div>

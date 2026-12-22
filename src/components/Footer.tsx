@@ -2,6 +2,7 @@ import {ArrowUpRight} from 'lucide-react';
 import {EXTERNAL_LINKS} from '../data/links';
 import {useI18n} from '../i18n/context';
 import type {PageRoute} from '../i18n/types';
+import {CuePadLogo} from './CuePadLogo';
 import {LanguageSwitcher} from './LanguageSwitcher';
 import {OmniDeskLogo} from './OmniDeskLogo';
 
@@ -20,6 +21,56 @@ export function Footer({currentRoute, onNavigate}: FooterProps) {
     event.preventDefault();
     onNavigate(route);
   };
+
+  if (currentRoute === 'cuepad') {
+    return (
+      <footer className="bg-[#0B0D10] text-[#F8FAFC]">
+        <div className="max-w-[1000px] mx-auto px-5 sm:px-8" aria-hidden="true">
+          <div className="cuepad-divider" />
+        </div>
+        <div className="max-w-[1000px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 text-xs text-[#8A94A6]">
+            <CuePadLogo className="w-5 h-5" title={t.cuepadPage.appName} />
+            <span className="font-mono text-[#F8FAFC]">{t.cuepadPage.appName}</span>
+            <span className="text-white/15" aria-hidden="true">
+              ·
+            </span>
+            <span>MIT</span>
+          </div>
+
+          <nav
+            aria-label="CuePad footer navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#8A94A6]"
+          >
+            <a
+              href={EXTERNAL_LINKS.cuepadRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[#F8FAFC] transition-colors duration-150 whitespace-nowrap"
+            >
+              <span>{t.cuepadPage.footer.githubLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="./index.html"
+              onClick={(e) => handleLink(e, 'home')}
+              className="hover:text-[#F8FAFC] transition-colors duration-150 whitespace-nowrap"
+            >
+              {t.cuepadPage.footer.portfolioLabel}
+            </a>
+            <a
+              href="./omnidesk.html"
+              onClick={(e) => handleLink(e, 'omnidesk')}
+              className="hover:text-[#F8FAFC] transition-colors duration-150 whitespace-nowrap"
+            >
+              {t.cuepadPage.footer.omnideskLabel}
+            </a>
+            <LanguageSwitcher tone="blue" />
+          </nav>
+        </div>
+      </footer>
+    );
+  }
 
   if (currentRoute === 'omnidesk') {
     return (
@@ -52,6 +103,13 @@ export function Footer({currentRoute, onNavigate}: FooterProps) {
                 >
                   <span>GitHub Repository</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href="./cuepad.html"
+                  onClick={(e) => handleLink(e, 'cuepad')}
+                  className="text-[#8B95B0] hover:text-[#F8FAFC] transition-colors duration-150 industrial-ease w-fit"
+                >
+                  {t.footer.cuepadLink}
                 </a>
                 <a
                   href="./index.html"
@@ -125,6 +183,13 @@ export function Footer({currentRoute, onNavigate}: FooterProps) {
             className={`${linkHover} transition-colors duration-150 whitespace-nowrap`}
           >
             {t.footer.omnideskLink}
+          </a>
+          <a
+            href="./cuepad.html"
+            onClick={(e) => handleLink(e, 'cuepad')}
+            className={`${linkHover} transition-colors duration-150 whitespace-nowrap`}
+          >
+            {t.footer.cuepadLink}
           </a>
           <a
             href="./rate-everything.html"

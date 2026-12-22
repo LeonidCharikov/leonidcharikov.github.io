@@ -1,6 +1,7 @@
 import {ArrowRight, ArrowUpRight, Check, Copy} from 'lucide-react';
 import {motion, useReducedMotion, useScroll, useTransform} from 'motion/react';
 import {useMemo, useRef, useState} from 'react';
+import {CuePadLogo} from '../components/CuePadLogo';
 import {LanguageSwitcher} from '../components/LanguageSwitcher';
 import {MediaFrame} from '../components/MediaFrame';
 import {OmniDeskLogo} from '../components/OmniDeskLogo';
@@ -386,7 +387,83 @@ export function HomePage({onNavigate}: HomePageProps) {
                 </ScrollReveal>
               </article>
 
-              {/* 02. RateEverything */}
+              {/* 02. CuePad */}
+              <article className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <ParallaxLayer offset={14} className="lg:col-span-7">
+                  <ScrollReveal distance={24} scale={0.98} duration={0.56}>
+                    <a
+                      href="./cuepad.html"
+                      onClick={(e) => handleProjectLink(e, 'cuepad')}
+                      className="block group rounded-lg overflow-hidden border border-zinc-800 hover:border-zinc-600 transition-colors duration-150"
+                    >
+                      <MediaFrame
+                        src={MEDIA_ASSETS.cuepadScreens.darkGrid}
+                        alt={t.home.featured.cuepadImageAlt}
+                        fallbackTitle={t.home.featured.cuepadTitle}
+                        className="aspect-[16/10] border-0 rounded-none bg-[#0B0D10]"
+                        imgClassName="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+                      />
+                    </a>
+                  </ScrollReveal>
+                </ParallaxLayer>
+
+                <ScrollReveal direction="right" distance={20} delay={0.08} className="lg:col-span-5 space-y-5">
+                  <div className="flex items-center gap-3">
+                    <CuePadLogo className="w-9 h-9" title={t.home.featured.cuepadTitle} />
+                    <div>
+                      <p className="font-mono text-xs text-zinc-500 tabular-nums">02.</p>
+                      <h3 className="font-display text-2xl font-bold text-zinc-50 leading-tight">
+                        <a
+                          href="./cuepad.html"
+                          onClick={(e) => handleProjectLink(e, 'cuepad')}
+                          className="hover:text-[#3B82F6] transition-colors duration-150"
+                        >
+                          {t.home.featured.cuepadTitle}
+                        </a>
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="font-mono text-xs font-medium text-[#3B82F6]">
+                    {t.home.featured.cuepadMeta}
+                  </p>
+
+                  <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                    {t.home.featured.cuepadSummary}
+                  </p>
+
+                  <div className="pt-2 flex flex-wrap items-center gap-5">
+                    <a
+                      href="./cuepad.html"
+                      onClick={(e) => handleProjectLink(e, 'cuepad')}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] text-xs sm:text-sm font-semibold text-[#F8FAFC] bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
+                    >
+                      <span>{t.home.featured.readCaseStudy}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={EXTERNAL_LINKS.cuepadReleases}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-zinc-300 hover:text-white transition-colors duration-150 whitespace-nowrap"
+                    >
+                      <span>{t.home.featured.downloadDesktop}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={EXTERNAL_LINKS.cuepadRepo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-zinc-500 hover:text-zinc-200 transition-colors duration-150 whitespace-nowrap"
+                    >
+                      <span>{t.home.featured.viewRepository}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </ScrollReveal>
+              </article>
+
+              {/* 03. RateEverything */}
               <article className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <ParallaxLayer offset={14} className="lg:col-span-7">
                   <ScrollReveal distance={24} scale={0.98} duration={0.56}>
@@ -408,7 +485,7 @@ export function HomePage({onNavigate}: HomePageProps) {
 
                 <ScrollReveal direction="right" distance={20} delay={0.08} className="lg:col-span-5 space-y-5">
                   <div>
-                    <p className="font-mono text-xs text-zinc-500 tabular-nums">02.</p>
+                    <p className="font-mono text-xs text-zinc-500 tabular-nums">03.</p>
                     <h3 className="mt-0.5 font-display text-2xl font-bold text-zinc-50 leading-tight">
                       <a
                         href="./rate-everything.html"

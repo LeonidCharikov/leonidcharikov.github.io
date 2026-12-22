@@ -157,6 +157,14 @@ export function Navbar({currentRoute, onNavigate}: NavbarProps) {
               {t.nav.omnidesk}
             </a>
             <a
+              href="./cuepad.html"
+              onClick={(e) => handleLinkClick(e, 'cuepad')}
+              aria-current={currentRoute === 'cuepad' ? 'page' : undefined}
+              className={navLinkClass(currentRoute === 'cuepad')}
+            >
+              {t.nav.cuepad}
+            </a>
+            <a
               href="./rate-everything.html"
               onClick={(e) => handleLinkClick(e, 'rate-everything')}
               aria-current={currentRoute === 'rate-everything' ? 'page' : undefined}
@@ -220,6 +228,13 @@ export function Navbar({currentRoute, onNavigate}: NavbarProps) {
                 className={mobileNavLinkClass(currentRoute === 'omnidesk')}
               >
                 {t.nav.omnidesk}
+              </a>
+              <a
+                href="./cuepad.html"
+                onClick={(e) => handleLinkClick(e, 'cuepad')}
+                className={mobileNavLinkClass(currentRoute === 'cuepad')}
+              >
+                {t.nav.cuepad}
               </a>
               <a
                 href="./rate-everything.html"

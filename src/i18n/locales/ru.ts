@@ -12,6 +12,11 @@ export const ru: TranslationDictionary = {
       'Откройте OmniDesk: офлайн-ориентированную рабочую станцию на Tauri v2 и React 19 со 140 инструментами, 12 темами, конвертером форматов и Desktop MCP Bridge.',
     omnideskKeywords:
       'OmniDesk, офлайн рабочая станция, локальные инструменты, 140 инструментов, 11 категорий, MCP bridge, Model Context Protocol, Tauri v2, React 19, TypeScript 5, PWA, PDF студия, CSV редактор, конструктор резюме, SVG оптимизатор, хеш-функции, AES-256, таблица Менделеева, математический анализ, линейное программирование, ОДУ, опционы Блэка-Шоулза, менеджер портов и процессов, сетевая диагностика, Wake-on-LAN, автокликер',
+    cuepadTitle: 'CuePad — Локальный десктопный саундборд и аудио-триммер',
+    cuepadDescription:
+      'Мгновенный саундборд. Студийная точность. Запускайте клипы в играх и на стримах глобальными хоткеями, через MIDI/Stream Deck и выравнивайте громкость до -14 LUFS.',
+    cuepadKeywords:
+      'CuePad, десктопный саундборд, локальный саундборд, глобальные хоткеи, Auto-PTT, MIDI, Stream Deck, -14 LUFS, обрезка аудио, Tauri v2',
     rateEverythingTitle: 'RateEverything — Веб и SQL проект | Леонид Чариков',
     rateEverythingDescription:
       'Изучите RateEverything — экспериментальный веб-проект Леонида Чарикова, объединяющий HTML, CSS, TypeScript и реляционную базу данных SQL.',
@@ -23,6 +28,7 @@ export const ru: TranslationDictionary = {
     about: 'Обо мне',
     projects: 'Проекты',
     omnidesk: 'OmniDesk',
+    cuepad: 'CuePad',
     rateEverything: 'RateEverything',
     contact: 'Контакты',
     menuOpenLabel: 'Открыть меню навигации',
@@ -51,6 +57,12 @@ export const ru: TranslationDictionary = {
       omnideskSummary:
         'Офлайн-ориентированная рабочая станция для десктопа и веба: 99+ модульных инструментов в 11 категориях, 12 тем, офлайн-конвертер 6 категорий форматов, 5 нативных утилит ОС и Desktop MCP Bridge на 24 инструмента.',
       omnideskImageAlt: 'Видео-демонстрация главного меню OmniDesk со списком локальных инструментов',
+      cuepadMeta: 'Desktop Soundboard · Tauri v2 · Web Audio · MIDI / Stream Deck · -14 LUFS',
+      cuepadTitle: 'CuePad',
+      cuepadSummary:
+        'Локальный десктопный саундборд и аудио-триммер с нулевой задержкой для игр и стримов: глобальные хоткеи ОС, Auto-PTT, MIDI/Stream Deck и нормализация до -14 LUFS.',
+      cuepadImageAlt: 'Скриншот CuePad в теме Studio Dark с волнами, хоткеями и нижней панелью Master Deck',
+      downloadDesktop: 'Скачать Desktop',
       rateEverythingMeta: 'Фановый проект · HTML · CSS · TypeScript · SQL',
       rateEverythingTitle: 'RateEverything',
       rateEverythingSummary:
@@ -752,11 +764,151 @@ export const ru: TranslationDictionary = {
     nextProjectTitle: 'OmniDesk — Локальная рабочая станция',
     nextProjectCta: 'Перейти к OmniDesk',
   },
+  cuepadPage: {
+    appName: 'CuePad',
+    backToPortfolio: '← Портфолио',
+    navLinks: {
+      features: '01 ФУНКЦИИ',
+      editor: '02 РЕДАКТОР',
+      demo: '03 ДЕМО',
+    },
+    downloadShortCta: 'Скачать',
+    statusLine: 'ЛОКАЛЬНЫЙ САУНДБОРД · НУЛЕВАЯ ЗАДЕРЖКА',
+    headline: 'Мгновенный саундборд. Студийная точность.',
+    description:
+      'Запускайте аудиоклипы в играх или на стриме глобальными хоткеями ОС, с MIDI/Stream Deck и встроенным триммером с нормализацией -14 LUFS.',
+    downloadDesktopCta: 'Скачать Desktop',
+    githubCta: 'GitHub',
+    osMeta: 'Windows · macOS · Linux',
+    widget: {
+      headerLabel: 'ЖИВАЯ ДЕКА · МАТРИЦА 2×2',
+      triggerHint: 'Клавиши 1–4 или клик',
+      playingLabel: 'ИГРАЕТ',
+      readyLabel: 'ГОТОВО',
+      stopAllLabel: 'Остановить всё',
+      masterBusLabel: 'MASTER BUS',
+      localClockLabel: 'ЛОКАЛЬНО',
+      signalLabel: 'SIGNAL',
+      pads: {
+        cleanPing: {
+          title: 'Clean Ping',
+          category: 'Stream Alerts',
+        },
+        subBass: {
+          title: 'Sub Bass',
+          category: 'Gaming',
+        },
+        victoryFanfare: {
+          title: 'Victory Fanfare',
+          category: 'Gaming',
+        },
+        rimshotSting: {
+          title: 'Rimshot Sting',
+          category: 'Reactions',
+        },
+      },
+    },
+    capabilities: {
+      featuresIndex: '01 ФУНКЦИИ',
+      editorIndex: '02 РЕДАКТОР',
+      demoIndex: '03 ДЕМО',
+      overlapIndex: '03 МАРШРУТИЗАЦИЯ',
+      hotkeysTitle: 'Глобальные хоткеи ОС, MIDI и Stream Deck',
+      hotkeysBody:
+        'Запускайте звуки без сворачивания игры горячими клавишами или обученными падами MIDI/Stream Deck в режимах One-Shot, Hold и Toggle.',
+      trimmerTitle: 'Встроенный триммер волны и автовыравнивание -14 LUFS',
+      trimmerBody:
+        'Визуально обрезайте клипы, настраивайте Fade-In/Fade-Out, скорость и высоту, сохраняйте WAV и нормализуйте громкость до -14 LUFS без клиппинга.',
+      overlapTitle: 'Режимы наложения, запись голоса и паки',
+      overlapBody:
+        'Мгновенно переключайтесь между Overlap и Single Voice, жмите Esc для тишины, записывайте голосовые клипы, организуйте их категориями/#тегами и делитесь паками.',
+      rack01: {
+        moduleTag: 'RACK 01 · МАТРИЦА ТРИГГЕРОВ',
+        modeOneShot: 'One-Shot',
+        modeHold: 'Hold',
+        modeToggle: 'Toggle',
+        oneShotNote: 'Запускает клип целиком по нажатию',
+        holdNote: 'Играет пока удерживается, плавно затухает',
+        toggleNote: 'Переключает ВКЛ / ВЫКЛ каждым нажатием',
+        keyboardSource: 'ГЛОБАЛЬНЫЙ ОС',
+        midiSource: 'WEBMIDI / HID',
+        stateIdle: 'ОЖИДАНИЕ',
+        stateTriggered: 'СРАБОТАЛО · ONE-SHOT',
+        stateHolding: 'УДЕРЖАНИЕ · HOLD',
+        stateLatched: 'АКТИВНО · TOGGLE',
+      },
+      rack02: {
+        moduleTag: 'RACK 02 · ITU-R BS.1770 LUFS',
+        autoLevelCta: 'Выровнять до -14 LUFS',
+        resetClipCta: 'Вернуть клиппинг',
+        clipBadge: 'КЛИППИНГ',
+        safeBadge: 'НОРМАЛИЗОВАНО',
+        targetLineLabel: 'ЦЕЛЬ -14 LUFS',
+      },
+      rack03: {
+        moduleTag: 'RACK 03 · ГОЛОСОВАЯ ШИНА',
+        overlapMode: 'Overlap',
+        singleVoiceMode: 'Single Voice',
+        triggerCueCta: 'Запустить дорожку',
+        killSignalCta: 'Отсечь сигнал',
+        mutedLabel: 'ТИШИНА',
+        activeVoicesUnit: 'АКТИВН. ДОРОЖ.',
+        lanes: ['CH 01 · Victory Fanfare', 'CH 02 · Clean Ping', 'CH 03 · Voice Clip'],
+      },
+    },
+    demo: {
+      heading: 'Создан для тёмных студий и полноэкранных игр.',
+      lead: 'Скриншоты напрямую из десктопного приложения: сетка Studio Dark, редактор -14 LUFS, настройка Auto-PTT и светлый компактный список.',
+      monitorLabel: 'STUDIO MONITOR · 2880×1720',
+      fullscreenCta: 'На весь экран',
+      expandLabel: 'Открыть скриншот на весь экран',
+      closeLabel: 'Закрыть просмотр скриншотов',
+      prevLabel: 'Предыдущий скриншот',
+      nextLabel: 'Следующий скриншот',
+      screenshots: [
+        {
+          id: 'darkGrid',
+          tabLabel: 'Сетка падов',
+          title: 'Studio Dark — Сетка падов',
+          caption:
+            'Аудиоволны, боковая панель категорий, мультифильтр тегов, бейджи клавиш и нижняя панель Master Deck.',
+        },
+        {
+          id: 'trimmer',
+          tabLabel: 'Триммер волны',
+          title: 'Редактор звука и -14 LUFS триммер',
+          caption:
+            'Обрезка Start/End, огибающие Fade-In/Fade-Out, нормализация до -14 LUFS и запекание WAV.',
+        },
+        {
+          id: 'hotkeysPtt',
+          tabLabel: 'Хоткеи и Auto-PTT',
+          title: 'Глобальные хоткеи и Auto-PTT в игре',
+          caption:
+            'Автоматическое удержание Push-to-Talk, задержка отпускания, маршрутизация виртуального кабеля и MIDI/Stream Deck.',
+        },
+        {
+          id: 'lightList',
+          tabLabel: 'Компактный список',
+          title: 'Paper Light — Компактный список',
+          caption:
+            'Переключение между сеткой падов и списком в трёх темах: Studio Dark, OLED Black и Paper Light.',
+        },
+      ],
+    },
+    footer: {
+      version: 'CuePad v0.1.0',
+      githubLabel: 'GitHub',
+      portfolioLabel: 'Портфолио',
+      omnideskLabel: 'OmniDesk',
+    },
+  },
   footer: {
     copyright: '© 2026 Леонид Чариков',
     basedIn: 'Прага, Чехия',
     homeLink: 'Портфолио',
     omnideskLink: 'OmniDesk',
+    cuepadLink: 'CuePad',
     rateEverythingLink: 'RateEverything',
     githubLink: 'GitHub',
     linkedinLink: 'LinkedIn',
